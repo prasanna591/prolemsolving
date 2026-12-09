@@ -4,6 +4,13 @@ out/
 dist/
 build/
 
+# Reference / clone material — read-only, never pushed
+cloned/
+old_code_data/
+about clone/
+portfolio design clone/
+service capability clone/
+
 .env
 .env.local
 .env.development.local

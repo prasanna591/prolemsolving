@@ -1,0 +1,367 @@
+/*    Servicio Hero    */
+
+.servicio-hero,
+.servicio-hero-editor {
+    margin-top: 0 !important;
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
+.servicio-hero,
+.servicio-hero::before,
+.servicio-hero::after,
+.servicio-hero *,
+.servicio-hero *::before,
+.servicio-hero *::after,
+.servicio-hero-editor,
+.servicio-hero-editor::before,
+.servicio-hero-editor::after,
+.servicio-hero-editor *,
+.servicio-hero-editor *::before,
+.servicio-hero-editor *::after {
+    box-sizing: border-box;
+}
+
+.servicio-hero__inner {
+    --hero-title-center: 50%;
+    position: relative;
+    width: 100%;
+    max-width: 1520px;
+    height: 550px;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+/* El template de columnas y filas lo fija el componente compartido
+   grilla-celdas, que es la única fuente de verdad para cols/rows. */
+.servicio-hero__grilla {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    opacity: 0;
+    pointer-events: auto;
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.servicio-hero.is-started .servicio-hero__grilla {
+    opacity: 1;
+}
+
+/* pointer-events: none deja pasar el mouse a la grilla; el título y el botón
+   lo recuperan para poder seleccionar texto y hacer click. */
+.servicio-hero__contenido {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 9;
+    width: min(calc(100% - 80px), 1440px);
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.servicio-hero__titulo {
+    max-width: 880px;
+    margin: 0 auto;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-size: 96px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.96px;
+    color: var(--wp--preset--color--custom-titulos);
+    text-align: center;
+    pointer-events: auto;
+    text-wrap: balance;
+}
+
+.servicio-hero__boton-wrap {
+    margin-top: 96px;
+}
+
+.servicio-hero__boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    padding: 14px 54px;
+    background-color: var(--wp--preset--color--custom-azul);
+    color: #fff;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: normal;
+    text-decoration: none;
+    border-radius: 100px;
+    white-space: nowrap;
+    pointer-events: auto;
+    transition: all 0.4s ease-in-out;
+}
+
+.servicio-hero__boton:hover,
+.servicio-hero__boton:focus-visible {
+    background-color: var(--wp--preset--color--custom-azul-hover);
+    color: #fff;
+}
+
+.servicio-hero__cursores {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.servicio-hero__cursor {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    will-change: transform;
+}
+
+/* Sin transition de transform sobre el cursor: el recorrido lo escribe el RAF
+   frame a frame y una transición CSS encima lo vuelve arrastrado. */
+
+.servicio-hero__cursor.is-visible {
+    opacity: 1;
+}
+
+.servicio-hero__cursor svg {
+    display: block;
+    width: 15px;
+    height: 17px;
+    flex-shrink: 0;
+    transform-origin: top left;
+    transition: transform 0.16s ease;
+}
+
+.servicio-hero__cursor.is-clicking svg {
+    transform: scale(0.9);
+}
+
+.servicio-hero__cursor-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 6px;
+    margin-left: 9px;
+    margin-top: 2px;
+    background: var(--servicio-hero-cursor-color);
+    color: var(--servicio-hero-cursor-texto, #fff);
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    border-radius: 0 5px 5px 5px;
+    transition: transform 0.16s ease;
+}
+
+.servicio-hero__cursor.is-clicking .servicio-hero__cursor-label {
+    transform: translate(1px, 1px);
+}
+
+/* --servicio-hero-cursor-color la heredan el SVG (fill) y la etiqueta (background).
+   Los left van en % sobre el ancho de 1520 del diseño para que las posiciones no
+   se descoloquen entre 1024px y 1520px de viewport.
+   Los top son la distancia de cada cursor al centro del bloque título + botón
+   en Figma (nodo 2777:29672). */
+.servicio-hero__cursor--ux {
+    --servicio-hero-cursor-color: var(--wp--preset--color--custom-figma-rosa);
+    top: calc(var(--hero-title-center) - 194px);
+    left: 36.3%;
+}
+
+.servicio-hero__cursor--desarrollador {
+    --servicio-hero-cursor-color: var(--wp--preset--color--custom-figma-amarillo);
+    --servicio-hero-cursor-texto: var(--wp--preset--color--custom-titulos);
+    top: calc(var(--hero-title-center) - 8px);
+    left: 70.9%;
+}
+
+.servicio-hero__cursor--ui {
+    --servicio-hero-cursor-color: var(--wp--preset--color--custom-figma-violeta);
+    top: calc(var(--hero-title-center) + 55px);
+    left: 26.4%;
+}
+
+/*    Preview del editor    */
+
+.servicio-hero-editor__preview {
+    position: relative;
+    min-height: 520px;
+    overflow: hidden;
+    border: 1px dashed rgba(18, 18, 19, 0.12);
+    border-radius: 28px;
+    background: #fff;
+}
+
+.servicio-hero-editor__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(18, 18, 19, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 18, 19, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.servicio-hero-editor__contenido {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 5;
+    width: min(calc(100% - 48px), 1280px);
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.servicio-hero-editor__titulo {
+    max-width: 880px;
+    margin: 0 auto;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-size: clamp(40px, 5.2vw, 96px);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.96px;
+    color: var(--wp--preset--color--custom-titulos);
+    text-align: center;
+}
+
+.servicio-hero-editor__boton-wrap {
+    margin-top: 48px;
+}
+
+.servicio-hero-editor__boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    padding: 14px 54px;
+    background-color: var(--wp--preset--color--custom-azul);
+    color: #fff;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: normal;
+    border-radius: 100px;
+    white-space: nowrap;
+}
+
+.servicio-hero-editor__cursor {
+    position: absolute;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Flecha aproximada con clip-path: el editor es una preview, no necesita el SVG
+   completo del frontend. */
+.servicio-hero-editor__cursor::before {
+    content: '';
+    display: block;
+    width: 13px;
+    height: 15px;
+    background: var(--servicio-hero-cursor-color);
+    clip-path: polygon(0 0, 100% 62%, 44% 68%, 26% 100%);
+}
+
+.servicio-hero-editor__cursor-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 6px;
+    margin-left: 9px;
+    margin-top: 2px;
+    background: var(--servicio-hero-cursor-color);
+    color: var(--servicio-hero-cursor-texto, #fff);
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    border-radius: 0 5px 5px 5px;
+}
+
+.servicio-hero-editor__cursor--ux {
+    --servicio-hero-cursor-color: var(--wp--preset--color--custom-figma-rosa);
+    top: 16%;
+    left: 34%;
+}
+
+.servicio-hero-editor__cursor--desarrollador {
+    --servicio-hero-cursor-color: var(--wp--preset--color--custom-figma-amarillo);
+    --servicio-hero-cursor-texto: var(--wp--preset--color--custom-titulos);
+    top: 46%;
+    left: 70%;
+}
+
+.servicio-hero-editor__cursor--ui {
+    --servicio-hero-cursor-color: var(--wp--preset--color--custom-figma-violeta);
+    top: 70%;
+    left: 24%;
+}
+
+.servicio-hero-editor__label {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    padding: 12px 18px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 1023px) {
+    .servicio-hero__contenido {
+        width: calc(100% - 48px);
+    }
+
+    .servicio-hero__titulo {
+        max-width: 100%;
+        font-size: clamp(40px, 8vw, 60px);
+        letter-spacing: -0.32px;
+    }
+
+    .servicio-hero__boton-wrap {
+        margin-top: 48px;
+    }
+
+    .servicio-hero__boton {
+        height: 46px;
+        padding: 12px 40px;
+        font-size: 16px;
+    }
+
+    .servicio-hero__cursor-label {
+        padding: 0 4px;
+        font-size: 10px;
+    }
+
+    .servicio-hero__cursor--ux            { top: 90px;  left: 10%; }
+    .servicio-hero__cursor--desarrollador { top: 165px; left: 62%; }
+    .servicio-hero__cursor--ui            { top: 400px; left: 16%; }
+
+    .servicio-hero-editor__preview {
+        min-height: 420px;
+    }
+
+    .servicio-hero-editor__boton {
+        height: 46px;
+        padding: 12px 40px;
+        font-size: 16px;
+    }
+
+    .servicio-hero-editor__cursor-label {
+        padding: 0 4px;
+        font-size: 10px;
+    }
+}

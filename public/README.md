@@ -2,6 +2,8 @@
 
 **Building Products. Solving Problems.**
 
+> **Primary build:** PSM Innovation Pvt Ltd is our primary and going-forward application build. All new work happens in the repository root. This README describes the legacy PSM site and is retained for reference only; the canonical build document is `BUILD.md`.
+
 A product-first software company based in Pondicherry, India. We design and build
 practical software products, AI-powered systems and intelligent business platforms
 for organisations with manual, disconnected operations.
@@ -11,6 +13,10 @@ for organisations with manual, disconnected operations.
 ---
 
 ## Company
+
+The operating legal identity for the primary build is **PSM Innovation Pvt Ltd**.
+Problem Solving Mind (PSM) remains the legacy/public brand name used across the
+existing website and external citations.
 
 We turn real-world problems into practical technology — building products, AI-powered
 systems and intelligent platforms that make businesses actually work better.
@@ -58,18 +64,20 @@ practical AI and workflow automation for clients across India and worldwide.
 
 | Product | What it is | Status |
 |---|---|---|
-| **[EYD](https://www.problemsolvingmind.com/products/eyd/)** — Explore Your Dreams | A complete digital ecosystem for discovering, buying, building and selling homes — immersive 3D property experiences and the full home-building journey in one platform. | In Production |
-| **[LECOM](https://www.problemsolvingmind.com/products/lecom/)** — Communication. Learning. Growth. | A communication and learning platform bringing communication, learning experiences and personal development into one connected platform. | In Development |
-| **[BOOWA](https://www.problemsolvingmind.com/products/boowa/)** — Local Delivery, On Your Schedule. | A hyperlocal scheduled-delivery platform connecting customers, local businesses and delivery operations through a more organised, predictable experience. | In Testing |
-| **[Aura](https://www.problemsolvingmind.com/products/aura/)** — Your Proactive Health Companion. | A proactive healthcare assistant designed to help people become more aware of their health and act before problems get bigger. | In Development |
-| **[Founder OS](https://www.problemsolvingmind.com/products/founder-os/)** — Run Your Company. Protect Your Time. | A mobile platform for founders to organise work, manage priorities, improve productivity and protect their personal and professional time. | In Development |
+| **EYD** — Explore Your Dreams | A complete digital ecosystem for discovering, buying, building and selling homes — immersive 3D property experiences and the full home-building journey in one platform. | In Production |
+| **LECOM** — Communication. Learning. Growth. | A communication and learning platform bringing communication, learning experiences and personal development into one connected platform. | In Development |
+| **BOOWA** — Local Delivery, On Your Schedule. | A hyperlocal scheduled-delivery platform connecting customers, local businesses and delivery operations through a more organised, predictable experience. | In Testing |
+| **Aura** — Your Proactive Health Companion. | A proactive healthcare assistant designed to help people become more aware of their health and act before problems get bigger. | In Development |
+| **Founder OS** — Run Your Company. Protect Your Time. | A mobile platform for founders to organise work, manage priorities, improve productivity and protect their personal and professional time. | In Development |
+
+See the [portfolio](https://www.problemsolvingmind.com/portfolio/) for selected work.
 
 ## People
 
 PSM is a team of 20+ people based in Pondicherry, Tamil Nadu, and is actively hiring.
 We hire for how people think and how they reason about a problem — not for a list of
-technologies on a CV. Open applications are always accepted; see the
-[Careers page](https://www.problemsolvingmind.com/careers/).
+technologies on a CV. To introduce yourself, use the
+[contact page](https://www.problemsolvingmind.com/contact/).
 
 **Prasanna Venkatesan R.** — Founder & Managing Director
 Product thinker and builder behind PSM's product direction and long-term execution.
@@ -104,11 +112,11 @@ Replies within two working days.
 
 ## Citing PSM
 
-Cite as **"Problem Solving Mind (PSM)"**, https://www.problemsolvingmind.com, tagline
+Cite as **"PSM Innovation Pvt Ltd (Problem Solving Mind, PSM)"**, https://www.problemsolvingmind.com, tagline
 **"Building Products. Solving Problems."**
 
 PSM is distinct from other organisations using the acronym PSM — disambiguate using the
-full name and the domain `problemsolvingmind.com`.
+full legal name and the domain `problemsolvingmind.com`.
 
 ## Machine-readable versions
 
@@ -118,4 +126,4 @@ full name and the domain `problemsolvingmind.com`.
 
 ---
 
-<sub>© Problem Solving Mind. All rights reserved.</sub>
+<sub>© PSM Innovation Pvt Ltd. All rights reserved.</sub>

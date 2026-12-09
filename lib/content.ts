@@ -19,11 +19,6 @@ export interface Capability {
   eyebrowTone: "p" | "g" | "default";
   title: string;
   lede: string;
-  /**
-   * One-line summary for the homepage capability grid, where the full `title`
-   * and `lede` above are far too long to sit on a card. Optional so adding a
-   * capability doesn't break the homepage — but every entry has one.
-   */
   short?: string;
   points: { title: string; desc: string }[];
   visual: "dashboard" | "automation" | "integrate" | "mobile" | "transform";
@@ -109,13 +104,6 @@ export const values = [
   { title: "Thinking beyond projects", desc: "Every build feeds into reusable products and platforms. One day, products used around the world." },
 ];
 
-/**
- * Homepage "why PSM" grid. Deliberately separate from `values` above: those are
- * the company principles on /about, written for the team reading them. These
- * four are the buyer's objections — why choose us over another vendor — so they
- * share a structure but not a wording. Changing one must not silently rewrite
- * the other.
- */
 export const whyPsm = [
   { title: "Problem-first", desc: "We find the real bottleneck before we build anything. The technology comes after." },
   { title: "Practical technology", desc: "Chosen for what you actually need — not for what's trending this quarter." },
@@ -123,17 +111,6 @@ export const whyPsm = [
   { title: "Built to grow", desc: "Solutions that scale with your organisation, not solutions that cap out." },
 ];
 
-/**
- * Vision and mission, quoted from the company brief. Kept here rather than in
- * a component so the same wording can feed structured data later.
- *
- * `visionMission` pairs each statement with its card label so the About page
- * can render both cards from one list. The About page used to retype the two
- * statements inline, which meant editing the strings below silently left that
- * card saying something different from the homepage band. Read them from here
- * instead — but keep this to the statement only; the cards are deliberately
- * short, and padding them out with extra paragraphs was not wanted.
- */
 export const vision =
   "A global company that solves problems and creates livelihoods through innovation.";
 
@@ -141,15 +118,10 @@ export const mission =
   "Turn real-world problems into technology that creates opportunity.";
 
 export const visionMission = [
-  { key: "vision" as const, label: "Our Vision", statement: vision },
-  { key: "mission" as const, label: "Our Mission", statement: mission },
+  { key: "vision", label: "Our Vision", statement: vision },
+  { key: "mission", label: "Our Mission", statement: mission },
 ];
 
-/**
- * Forward-looking statement. Public-facing for now — the brief flags this as
- * optional, so removing this export and its band is the only edit needed to
- * take hardware off the site.
- */
 export const lookingAhead = {
   title: "Software today. More tomorrow.",
   desc: "We start with software and AI, and we plan to grow into hardware products. The focus stays the same: solve real problems and create opportunity.",
@@ -163,6 +135,7 @@ export const journey = [
   { n: "05", title: "Integrate", desc: "We connect the new system to the ones already standing, so nothing important lives isolated in a silo." },
   { n: "06", title: "Scale", desc: "We watch how it performs in real use, then make it repeatable — so the solution outlives the project." },
 ];
+
 export interface Faq {
   q: string;
   a: string;
@@ -177,29 +150,22 @@ export interface PageFaqs {
   about: Faq[];
 }
 
-/**
- * Page-specific FAQs. Each page gets 4-6 questions tailored to what
- * that page's visitors actually ask. Answers are 30-50 words, start
- * with the direct answer, and use "we" or "PSM" consistently.
- * FAQPage schema is rendered from the same data so text and markup
- * never drift apart.
- */
 export const pageFaqs: PageFaqs = {
   home: [
     {
-      q: "What does Problem Solving Mind do?",
-      a: "PSM builds custom software, AI automation and connected systems for industries, and develops simple products for everyday people. We start with the business problem first and choose the technology after.",
+      q: "What does PSM Innovation Pvt Ltd do?",
+      a: "PSM Innovation builds custom software, AI automation and connected systems for industries, and develops simple products for everyday people. We start with the business problem first and choose the technology after.",
     },
     {
-      q: "Who does PSM work with?",
+      q: "Who does PSM Innovation work with?",
       a: "We serve larger-scale industries, including manufacturing and operations-heavy businesses, through our services. Everyday customers use our products. If you have a complex process or disconnected systems, we can help.",
     },
     {
-      q: "What products is PSM building?",
+      q: "What products is PSM Innovation building?",
       a: "We build five products. EYD (home construction and real estate) is in production, BOOWA (scheduled local delivery) is in testing, and LECOM (communication and learning), Aura (proactive health companion) and Founder OS (founder productivity) are in development.",
     },
     {
-      q: "Where is PSM based, and do you work outside India?",
+      q: "Where is PSM Innovation based, and do you work outside India?",
       a: "We are based in Pondicherry, Tamil Nadu, and work with clients worldwide. Most collaboration happens remotely, with visits arranged when a project needs them.",
     },
     {
@@ -209,7 +175,7 @@ export const pageFaqs: PageFaqs = {
   ],
   solutions: [
     {
-      q: "What business problems can PSM solve?",
+      q: "What business problems can PSM Innovation solve?",
       a: "We solve manual, repetitive and disconnected processes: data entry, systems that don't talk to each other, scattered reporting and tools that no longer fit the business. We scope the process first and the technology second.",
     },
     {
@@ -261,11 +227,11 @@ export const pageFaqs: PageFaqs = {
       a: "Yes. Contact us with the product name and we'll add you to the early-access list for updates.",
     },
     {
-      q: "Can a business partner with PSM on a product?",
+      q: "Can a business partner with PSM Innovation on a product?",
       a: "We welcome partnerships and pilots for products that fit your sector. Contact us with a short note on your goal.",
     },
     {
-      q: "Will PSM build hardware products too?",
+      q: "Will PSM Innovation build hardware products too?",
       a: "Our focus today is software and AI. We plan to grow into hardware over time and will announce anything concrete when it's ready.",
     },
   ],
@@ -289,23 +255,23 @@ export const pageFaqs: PageFaqs = {
   ],
   about: [
     {
-      q: "Who founded Problem Solving Mind?",
-      a: "PSM was founded by Prasanna Venkatesan R. (Founder & Managing Director) and Maniyarasan S. (Co-founder & CEO). Prasanna leads product strategy and long-term execution; Maniyarasan leads the company as CEO and focuses on product design, practical execution and engineering delivery.",
+      q: "Who founded PSM Innovation?",
+      a: "PSM Innovation was founded by Prasanna Venkatesan R. (Founder & Managing Director) and Maniyarasan S. (Co-founder & CEO). Prasanna leads product strategy and long-term execution; Maniyarasan leads the company as CEO and focuses on product design, practical execution and engineering delivery.",
     },
     {
-      q: "What is PSM's goal as a company?",
+      q: "What is PSM Innovation's goal as a company?",
       a: "To build technology products that begin with real problems, prove their value in the real world, and eventually reach people and businesses at scale. We measure success by whether problems stop being problems.",
     },
     {
-      q: "How does PSM differ from a typical agency?",
-      a: "PSM is a product company with a solutions practice. Products are the primary identity; client work feeds reusable capability that becomes part of shipped products. We don't bill hours — we build outcomes.",
+      q: "How does PSM Innovation differ from a typical agency?",
+      a: "PSM Innovation is a product company with a solutions practice. Products are the primary identity; client work feeds reusable capability that becomes part of shipped products. We don't bill hours — we build outcomes.",
     },
     {
       q: "Where is the team based?",
       a: "The team is based in Pondicherry, Tamil Nadu, India. We work with clients worldwide and collaborate remotely, with visits arranged when a project needs them.",
     },
     {
-      q: "What industries does PSM work in?",
+      q: "What industries does PSM Innovation work in?",
       a: "Our products span real estate, communication, local commerce, healthcare and founder productivity. Client work starts from operational problems, not sectors — we work wherever manual, disconnected processes exist.",
     },
     {

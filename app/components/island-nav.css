@@ -1,0 +1,115 @@
+body {
+  padding-bottom: 0;
+}
+
+.psm-island-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(7, 22, 43, 0.09);
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: gap .35s cubic-bezier(.16,.84,.44,1), padding .35s cubic-bezier(.16,.84,.44,1), box-shadow .35s cubic-bezier(.16,.84,.44,1);
+}
+
+.psm-island-nav.is-shrunk {
+  gap: 0;
+  padding: 6px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12), 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+.psm-island-nav.is-shrunk .psm-island-item { padding: 11px; }
+
+.psm-island-nav.is-shrunk .psm-island-item span {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.psm-island-nav.is-shrunk:hover,
+.psm-island-nav.is-shrunk:focus-within {
+  gap: 2px;
+  padding: 7px;
+}
+
+.psm-island-nav.is-shrunk:hover .psm-island-item,
+.psm-island-nav.is-shrunk:focus-within .psm-island-item { padding: 11px 16px; }
+
+.psm-island-nav.is-shrunk:hover .psm-island-item span,
+.psm-island-nav.is-shrunk:focus-within .psm-island-item span {
+  width: auto;
+  opacity: 1;
+}
+
+.psm-island-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  color: #5b6b85;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  transition: background .25s cubic-bezier(.16,.84,.44,1), color .25s cubic-bezier(.16,.84,.44,1);
+}
+
+.psm-island-item svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+.psm-island-item span {
+  transition: opacity .25s cubic-bezier(.16,.84,.44,1), width .25s cubic-bezier(.16,.84,.44,1);
+}
+
+.psm-island-item:hover { color: #07162b; background: #f1f3f7; }
+.psm-island-item.active { color: #ffffff; background: #2563eb; }
+.psm-island-item.active:hover { color: #ffffff; background: #1d4ed8; }
+.psm-island-item:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  /* Keep the island compact on mobile: never expand on hover/focus (touch
+     devices keep :focus-within after a tap, which used to grow the bar). */
+  .psm-island-nav,
+  .psm-island-nav.is-shrunk,
+  .psm-island-nav.is-shrunk:hover,
+  .psm-island-nav.is-shrunk:focus-within {
+    bottom: 14px;
+    gap: 0;
+    padding: 6px;
+  }
+
+  .psm-island-item,
+  .psm-island-nav.is-shrunk .psm-island-item,
+  .psm-island-nav.is-shrunk:hover .psm-island-item,
+  .psm-island-nav.is-shrunk:focus-within .psm-island-item {
+    padding: 11px;
+  }
+
+  .psm-island-item span,
+  .psm-island-nav.is-shrunk .psm-island-item span,
+  .psm-island-nav.is-shrunk:hover .psm-island-item span,
+  .psm-island-nav.is-shrunk:focus-within .psm-island-item span {
+    display: none;
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .psm-island-nav { bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psm-island-nav, .psm-island-item, .psm-island-item span { transition-duration: .01ms !important; }
+}

@@ -1,0 +1,484 @@
+/*    Servicio - Sección destacada    */
+
+.servicio-seccion-destacada,
+.servicio-seccion-destacada::before,
+.servicio-seccion-destacada::after,
+.servicio-seccion-destacada *,
+.servicio-seccion-destacada *::before,
+.servicio-seccion-destacada *::after {
+    box-sizing: border-box;
+}
+
+.servicio-seccion-destacada {
+    position: relative;
+    width: 100%;
+    margin-top: 0 !important;
+    padding: 80px 0;
+    padding-bottom: 100px;
+    overflow: hidden;
+}
+
+/* El single anida la sección dentro de .single-servicio, que ya anula el ancho
+   del layout constrained del main. Acá sólo se resuelve el contenedor. */
+.servicio-seccion-destacada__inner {
+    position: relative;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+/* Figma dibuja el bloque sobre 1400px, que es justo el wide-size del tema:
+   tarjeta 557, gap 136 y texto 707. Van en fr y el gap en porcentaje
+   (136 / 1400) para que la proporción se mantenga al angostar la ventana. */
+.servicio-seccion-destacada__grilla {
+    display: grid;
+    grid-template-columns: minmax(0, 557fr) minmax(0, 707fr);
+    column-gap: 110px;
+    align-items: center;
+}
+
+/* ====================================================================
+   Tarjeta azul (izquierda)
+   ==================================================================== */
+
+.servicio-seccion-destacada__tarjeta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 520px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--wp--preset--color--custom-azul);
+}
+
+.servicio-seccion-destacada__shader {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+}
+
+.servicio-seccion-destacada__shader,
+.servicio-seccion-destacada__shader .shader-halftone__stage,
+.servicio-seccion-destacada__shader .shader-halftone__canvas,
+.servicio-seccion-destacada__shader .shader-halftone__fallback-image {
+    width: 100%;
+    height: 100%;
+}
+
+.servicio-seccion-destacada__shader .shader-halftone__stage {
+    aspect-ratio: auto;
+    border-radius: inherit;
+    background: transparent;
+    overflow: hidden;
+}
+
+.servicio-seccion-destacada__shader .shader-halftone__stage.is-loading::after,
+.servicio-seccion-destacada__shader .shader-halftone__stage.is-error::after {
+    display: none;
+    content: none;
+}
+
+.servicio-seccion-destacada__textos {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 41px;
+    width: 100%;
+    padding: 50px 65px;
+}
+
+.servicio-seccion-destacada__card-titulo {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-wrap: balance;
+}
+
+/* Campo wysiwyg: llega con <p> desde wpautop, así que el contenedor es un div
+   y el ritmo interno lo ponen las reglas de abajo. */
+.servicio-seccion-destacada__card-bajada {
+    margin: 0;
+    padding: 0;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #fff;
+    opacity: 0.8;
+}
+
+/* Los extremos van sin margen para que el espaciado exterior lo siga decidiendo
+   el gap de la tarjeta y no el primer o el último párrafo cargado. */
+.servicio-seccion-destacada__card-bajada > *:first-child {
+    margin-top: 0;
+}
+
+.servicio-seccion-destacada__card-bajada > *:last-child {
+    margin-bottom: 0;
+}
+
+.servicio-seccion-destacada__card-bajada p {
+    margin: 0 0 0.5em;
+}
+
+.servicio-seccion-destacada__card-bajada strong {
+    font-weight: 600;
+}
+
+.servicio-seccion-destacada__card-bajada em {
+    font-style: italic;
+}
+
+.servicio-seccion-destacada__card-bajada a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.4s ease-in-out;
+}
+
+.servicio-seccion-destacada__card-bajada a:hover,
+.servicio-seccion-destacada__card-bajada a:focus-visible {
+    color: var(--wp--preset--color--custom-gris-claro);
+}
+
+.servicio-seccion-destacada__card-bajada ul,
+.servicio-seccion-destacada__card-bajada ol {
+    margin: 0 0 0.5em;
+    padding-left: 1.2em;
+}
+
+.servicio-seccion-destacada__card-bajada ul {
+    list-style: disc;
+}
+
+.servicio-seccion-destacada__card-bajada ol {
+    list-style: decimal;
+}
+
+.servicio-seccion-destacada__card-bajada li {
+    margin-bottom: 0.35em;
+}
+
+.servicio-seccion-destacada__card-bajada blockquote {
+    margin: 0 0 0.5em;
+    padding-left: 20px;
+    border-left: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ====================================================================
+   Contenido (derecha)
+   ==================================================================== */
+
+/* El desfasaje de 74px con el que arranca la columna en el diseño */
+.servicio-seccion-destacada__contenido {
+}
+
+.servicio-seccion-destacada__titulo {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--wp--preset--color--custom-titulos);
+    text-wrap: balance;
+    transition: color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Campo wysiwyg: llega con <p> desde wpautop, así que el contenedor es un div.
+   En Figma la caja del párrafo mide 675px dentro de la columna de 707: el tope
+   mantiene ese largo de línea y no lo estira hasta el borde del título. */
+.servicio-seccion-destacada__bajada {
+    max-width: 675px;
+    margin: 27px 0 0;
+    padding: 0;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.35;
+    color: #98989c;
+}
+
+/* Los extremos van sin margen para que la separación con el título y con el
+   botón la sigan decidiendo los márgenes de la bajada, no el contenido. */
+.servicio-seccion-destacada__bajada > *:first-child {
+    margin-top: 0;
+}
+
+.servicio-seccion-destacada__bajada > *:last-child {
+    margin-bottom: 0;
+}
+
+.servicio-seccion-destacada__bajada p {
+    margin: 0 0 0.5em;
+}
+
+.servicio-seccion-destacada__bajada strong {
+    font-weight: 600;
+    color: var(--wp--preset--color--custom-titulos);
+}
+
+.servicio-seccion-destacada__bajada em {
+    font-style: italic;
+}
+
+.servicio-seccion-destacada__bajada a {
+    color: var(--wp--preset--color--custom-azul);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.4s ease-in-out;
+}
+
+.servicio-seccion-destacada__bajada a:hover,
+.servicio-seccion-destacada__bajada a:focus-visible {
+    color: var(--wp--preset--color--custom-azul-hover);
+}
+
+.servicio-seccion-destacada__bajada ul,
+.servicio-seccion-destacada__bajada ol {
+    margin: 0 0 0.5em;
+    padding-left: 1.2em;
+}
+
+.servicio-seccion-destacada__bajada ul {
+    list-style: disc;
+}
+
+.servicio-seccion-destacada__bajada ol {
+    list-style: decimal;
+}
+
+.servicio-seccion-destacada__bajada li {
+    margin-bottom: 0.35em;
+}
+
+.servicio-seccion-destacada__bajada blockquote {
+    margin: 0 0 0.5em;
+    padding-left: 20px;
+    border-left: 2px solid rgba(18, 18, 19, 0.1);
+}
+
+/* Pill de 319x50 según Figma. Va con min-width en lugar de width fija para que
+   un texto más largo que «Empezar» no se corte. */
+.servicio-seccion-destacada__boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 260px;
+    height: 50px;
+    margin-top: 37px;
+    padding: 0 40px;
+    border-radius: 100px;
+    background-color: var(--wp--preset--color--custom-azul);
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: normal;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.4s ease-in-out;
+}
+
+.servicio-seccion-destacada__boton:hover,
+.servicio-seccion-destacada__boton:focus-visible {
+    background-color: var(--wp--preset--color--custom-azul-hover);
+    color: #fff;
+}
+
+/* ====================================================================
+   Renglones y líneas punteadas
+   Los arma servicio-seccion-destacada-view.js midiendo el wrap real.
+   ==================================================================== */
+
+.servicio-seccion-destacada__linea {
+    display: block;
+}
+
+.servicio-seccion-destacada__linea-texto {
+    display: block;
+}
+
+/* Los márgenes van en em y se cancelan entre sí: la línea se apoya a 0.14em
+   del pie del renglón sin ocupar alto propio, así el ritmo entre renglones
+   queda en line-height + 1px con los dos tamaños de título (36px y 72px), que
+   es como está dibujado en Figma. */
+.servicio-seccion-destacada__linea-puntos {
+    --sq: 1px;
+    --gap: 1px;
+
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: var(--sq);
+    margin-top: -0.14em;
+    margin-bottom: 0.14em;
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(18, 18, 19, 0.1) 0px,
+        rgba(18, 18, 19, 0.1) var(--sq),
+        transparent var(--sq),
+        transparent calc(var(--sq) + var(--gap))
+    );
+}
+
+/* Sobre el azul de la tarjeta la línea va en blanco */
+.servicio-seccion-destacada__card-titulo .servicio-seccion-destacada__linea-puntos {
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.25) 0px,
+        rgba(255, 255, 255, 0.25) var(--sq),
+        transparent var(--sq),
+        transparent calc(var(--sq) + var(--gap))
+    );
+}
+
+/* Nodo de medición del view.js: invisible pero con el mismo ancho que el título.
+   El balanceo se define acá, porque el view.js lee de este nodo el corte de cada
+   renglón. Una vez partido el título, cada línea es un bloque de una sola línea
+   y `text-wrap: balance` ya no tiene nada que balancear. El nodo es el mismo
+   para los dos títulos, así que esta regla los cubre a los dos. */
+.servicio-seccion-destacada__measure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: normal;
+    text-wrap: balance;
+}
+
+.servicio-seccion-destacada__palabra {
+    display: inline;
+}
+
+/* ====================================================================
+   Modo oscuro
+   ==================================================================== */
+
+body.is-dark .servicio-seccion-destacada__titulo {
+    color: var(--wp--preset--color--custom-gris-claro);
+}
+
+/* El HTML rico de la bajada tiene dos colores atados al fondo claro */
+body.is-dark .servicio-seccion-destacada__bajada strong {
+    color: var(--wp--preset--color--custom-gris-claro);
+}
+
+body.is-dark .servicio-seccion-destacada__bajada blockquote {
+    border-left-color: rgba(255, 255, 255, 0.25);
+}
+
+body.is-dark .servicio-seccion-destacada__linea-puntos {
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.25) 0px,
+        rgba(255, 255, 255, 0.25) var(--sq),
+        transparent var(--sq),
+        transparent calc(var(--sq) + var(--gap))
+    );
+}
+
+/* La tarjeta sigue siendo azul en modo oscuro: su línea no cambia */
+body.is-dark .servicio-seccion-destacada__card-titulo .servicio-seccion-destacada__linea-puntos {
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.25) 0px,
+        rgba(255, 255, 255, 0.25) var(--sq),
+        transparent var(--sq),
+        transparent calc(var(--sq) + var(--gap))
+    );
+}
+
+body.is-dark .servicio-seccion-destacada__shader {
+    mix-blend-mode: screen;
+}
+
+/* ====================================================================
+   Accesibilidad
+   ==================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .servicio-seccion-destacada__titulo,
+    .servicio-seccion-destacada__boton {
+        transition: none;
+    }
+}
+
+/* ====================================================================
+   Mobile / tablet
+   ==================================================================== */
+
+@media (max-width: 1023px) {
+    .servicio-seccion-destacada {
+        padding: 50px 0;
+        padding-bottom: 100px;
+    }
+
+    .servicio-seccion-destacada__grilla {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+        row-gap: 50px;
+    }
+
+    .servicio-seccion-destacada__tarjeta {
+        min-height: 350px;
+    }
+
+    .servicio-seccion-destacada__textos {
+        gap: 25px;
+        padding: 36px 28px;
+    }
+
+    .servicio-seccion-destacada__card-titulo {
+        font-size: 28px;
+    }
+
+    .servicio-seccion-destacada__card-bajada {
+        font-size: 15px;
+    }
+
+    .servicio-seccion-destacada__contenido {
+        padding-top: 0;
+    }
+
+    .servicio-seccion-destacada__titulo {
+        font-size: 40px;
+    }
+
+    .servicio-seccion-destacada__bajada {
+        margin-top: 20px;
+        font-size: 17px;
+    }
+
+    .servicio-seccion-destacada__boton {
+        min-width: 0;
+        width: 100%;
+        max-width: none;
+        margin-top: 30px;
+        padding: 0 24px;
+        font-size: 16px;
+    }
+}

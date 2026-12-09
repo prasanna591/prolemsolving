@@ -1,0 +1,343 @@
+/*    Sección pantalla    */
+
+.seccion-pantalla,
+.seccion-pantalla *,
+.seccion-pantalla *::before,
+.seccion-pantalla *::after {
+    box-sizing: border-box;
+}
+
+.seccion-pantalla {
+    position: relative;
+    width: 100%;
+    margin-top: 0 !important;
+    padding: 150px 0;
+    overflow: hidden;
+}
+
+.seccion-pantalla__inner {
+    max-width: var(--width-10-cols);
+    margin: 0 auto;
+}
+
+/* El alto de 683px es el del diseño. La laptop queda centrada vertical y
+   apoyada contra el borde derecho: por eso la tarjeta no tiene padding a la
+   derecha y recorta con overflow. */
+.seccion-pantalla__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 683px;
+    padding-left: 63px;
+    border-radius: 20px;
+    background-color: #121213;
+    overflow: hidden;
+}
+
+.seccion-pantalla__contenido {
+    width: 570px;
+    flex-shrink: 0;
+}
+
+/* position: relative y width: 100% los necesita el componente
+   titulo-renglones: su nodo de medición va en absolute contra el título. */
+.seccion-pantalla__titulo {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.72px;
+    color: #fff;
+    text-wrap: balance;
+}
+
+/* El view.js del componente lee de este nodo el corte de cada renglón, así que
+   el balanceo tiene que estar declarado también acá: si no, el título se pinta
+   con un wrap y se mide con otro. Una vez partido, cada renglón es un bloque de
+   una sola línea y `text-wrap: balance` ya no tiene nada que balancear.
+   Va scopeada al bloque porque el nodo es del componente compartido. */
+.seccion-pantalla__titulo .titulo-renglones__measure {
+    text-wrap: balance;
+}
+
+/* En Figma: stroke blanco con opacidad 0.1 y dasharray 1 1 */
+.seccion-pantalla__titulo .titulo-renglones__puntos {
+    --titulo-renglones-color: rgba(255, 255, 255, 0.1);
+}
+
+/* La caja del párrafo mide 548px dentro de la columna de 570: el tope mantiene
+   ese largo de línea y no lo estira hasta el borde del título.
+
+   Es un contenedor, no un párrafo: la bajada viene de un campo wysiwyg y trae
+   su propio marcado (<p>, <a>, listas). El espaciado exterior lo marca este
+   contenedor, por eso el primer y el último hijo van sin margen propio. */
+.seccion-pantalla__bajada {
+    margin: 25px 0 0;
+    max-width: 548px;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.35;
+    color: #98989c;
+}
+
+.seccion-pantalla__bajada > *:first-child {
+    margin-top: 0;
+}
+
+.seccion-pantalla__bajada > *:last-child {
+    margin-bottom: 0;
+}
+
+.seccion-pantalla__bajada p {
+    margin: 0 0 .5em;
+}
+
+.seccion-pantalla__bajada strong {
+    font-weight: 600;
+    color: #c7c7cc;
+}
+
+.seccion-pantalla__bajada em {
+    font-style: italic;
+}
+
+.seccion-pantalla__bajada a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.4s ease-in-out;
+}
+
+.seccion-pantalla__bajada a:hover,
+.seccion-pantalla__bajada a:focus-visible {
+    color: var(--wp--preset--color--custom-azul);
+}
+
+.seccion-pantalla__bajada ul,
+.seccion-pantalla__bajada ol {
+    margin: 0 0 1em;
+    padding-left: 1.2em;
+}
+
+.seccion-pantalla__bajada ul {
+    list-style: disc;
+}
+
+.seccion-pantalla__bajada ol {
+    list-style: decimal;
+}
+
+.seccion-pantalla__bajada li {
+    margin-bottom: 0.35em;
+}
+
+.seccion-pantalla__bajada blockquote {
+    margin: 0 0 1em;
+    padding-left: 20px;
+    border-left: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.seccion-pantalla__boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 37px;
+    height: 50px;
+    padding: 14px 59px;
+    background-color: var(--wp--preset--color--custom-azul);
+    color: #fff;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: normal;
+    text-decoration: none;
+    border-radius: 100px;
+    white-space: nowrap;
+    transition: background-color 0.4s ease-in-out;
+}
+
+.seccion-pantalla__boton:hover,
+.seccion-pantalla__boton:focus-visible {
+    background-color: var(--wp--preset--color--custom-azul-hover);
+    color: #fff;
+}
+
+/* ====================================================================
+   Laptop
+   Misma composición que la de home-bloque-dark-mode: los porcentajes
+   reproducen las medidas del diseño sobre la caja de 450 × 447.
+   ==================================================================== */
+
+.seccion-pantalla__pc {
+    position: relative;
+    flex-shrink: 0;
+    width: 450px;
+    aspect-ratio: 450 / 447;
+}
+
+.seccion-pantalla__pc-fondo {
+    position: absolute;
+    left: 15.3%;
+    top: 8.5%;
+    width: 84.7%;
+    height: 81.9%;
+    background: var(--wp--preset--color--custom-azul);
+    backdrop-filter: blur(5px);
+    border-radius: 10px 0 0 0;
+}
+
+.seccion-pantalla__pc-trama {
+    position: absolute;
+    left: 15.5%;
+    top: 9.6%;
+    width: 84.7%;
+    height: 80.1%;
+    overflow: hidden;
+    mix-blend-mode: luminosity;
+}
+
+/* La imagen se agranda al 130% y se corre -15% para que la animación pueda
+   desplazarla sin descubrir los bordes de la pantalla. */
+.seccion-pantalla__pc-trama img {
+    display: block;
+    width: 130%;
+    height: 130%;
+    margin: -15% 0 0 -15%;
+    object-fit: cover;
+    filter: blur(16px);
+    animation: seccion-pantalla-trama-move 22s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.seccion-pantalla__pc-shader {
+    position: absolute;
+    left: 15.5%;
+    top: 9.6%;
+    width: 84.7%;
+    height: 80.1%;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.7;
+    mix-blend-mode: screen;
+}
+
+.seccion-pantalla__pc-shader .shader__stage,
+.seccion-pantalla__pc-shader .shader__canvas,
+.seccion-pantalla__pc-shader .shader__fallback-image,
+.seccion-pantalla__pc-shader .shader-halftone__stage,
+.seccion-pantalla__pc-shader .shader-halftone__canvas,
+.seccion-pantalla__pc-shader .shader-halftone__fallback-image {
+    width: 100%;
+    height: 100%;
+}
+
+.seccion-pantalla__pc-shader .shader__stage,
+.seccion-pantalla__pc-shader .shader-halftone__stage {
+    aspect-ratio: auto;
+    background: transparent;
+    overflow: hidden;
+}
+
+.seccion-pantalla__pc-shader .shader__stage.is-loading::after,
+.seccion-pantalla__pc-shader .shader__stage.is-error::after,
+.seccion-pantalla__pc-shader .shader-halftone__stage.is-loading::after,
+.seccion-pantalla__pc-shader .shader-halftone__stage.is-error::after {
+    display: none;
+    content: none;
+}
+
+.seccion-pantalla__pc-laptop {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    z-index: 2;
+}
+
+.single-servicio .seccion-pantalla {
+    padding-top: 0;
+}
+
+@keyframes seccion-pantalla-trama-move {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(-80px, 55px) scale(1.06);
+    }
+    66% {
+        transform: translate(15px, -10px) scale(0.95);
+    }
+    100% {
+        transform: translate(-100px, 25px) scale(1.03);
+    }
+}
+
+/* ====================================================================
+   Accesibilidad
+   ==================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .seccion-pantalla__pc-trama img {
+        animation: none;
+    }
+
+    .seccion-pantalla__boton {
+        transition: none;
+    }
+}
+
+/* ====================================================================
+   Mobile y tablet
+   ==================================================================== */
+
+@media (max-width: 1023px) {
+    .seccion-pantalla {
+        padding: 50px 0;
+    }
+
+    .seccion-pantalla__card {
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: auto;
+        padding: 50px 20px;
+    }
+
+    .seccion-pantalla__contenido {
+        width: 100%;
+    }
+
+    .seccion-pantalla__titulo {
+        font-size: 42px;
+    }
+
+    .seccion-pantalla__bajada {
+        max-width: 100%;
+        font-size: 17px;
+    }
+
+    .seccion-pantalla__boton {
+        width: 100%;
+        height: 46px;
+        padding: 12px 40px;
+        font-size: 16px;
+    }
+
+    /* La laptop no se muestra: no aporta al mensaje en pantalla chica y evita
+       el shader WebGL en mobile. */
+    .seccion-pantalla__pc {
+        display: none;
+    }
+
+    .single-servicio .seccion-pantalla {
+        padding-top: 0;
+    }
+}
+

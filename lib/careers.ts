@@ -1,54 +1,25 @@
 import { site } from "./site";
 
-/**
- * Careers data.
- *
- * `openRoles` is intentionally empty. PSM is actively hiring, but hiring is not
- * the same as having a live, signed vacancy to advertise — publishing invented
- * roles would put fictional jobs in front of real applicants, and `JobPosting`
- * schema on a fake listing is worse than no schema at all.
- *
- * So the page runs an open-application state instead: we say plainly that we are
- * hiring, name the disciplines, and read every application. `openRoles` stays
- * empty until there is something real to apply to.
- *
- * To post a role, add an entry to `openRoles`. The page, the schema, the OG
- * copy and the per-role `mailto:` links are all derived from this array, so
- * nothing else needs editing.
- */
-
 export type RoleType = "Full-time" | "Part-time" | "Internship" | "Freelance / Contract";
 
 export interface Role {
   slug: string;
   title: string;
   type: RoleType;
-  /** Free text, because "Pondicherry or remote, IST overlap" is a real answer and a city name is not. */
   location: string;
   summary: string;
   responsibilities: string[];
   requirements: string[];
-  /** ISO `YYYY-MM-DD`. Google treats `JobPosting` without `datePosted` as invalid. */
   datePosted?: string;
-  /** ISO `YYYY-MM-DD` the posting should be withdrawn. Omit for open-ended. */
   validThrough?: string;
 }
 
-/** Live openings. Empty until there is something real to apply to. */
 export const openRoles: Role[] = [];
 
 export const hasOpenRoles = openRoles.length > 0;
 
-/** Where applications go. Not a new inbox — the one already published on the contact page. */
 export const careersEmail = site.email;
 
-/**
- * A `mailto:` that opens in the visitor's own mail client with the role
- * prefilled in the subject and a skeleton in the body.
- *
- * Built here rather than hand-written per role so the query string is encoded
- * once — an unencoded `&` or space in a role title silently truncates the mail.
- */
 export function applyHref(role?: Pick<Role, "title">): string {
   const subject = role ? `Application — ${role.title} at ${site.full}` : `Open application — ${site.full}`;
   const body = [
@@ -68,11 +39,6 @@ export function applyHref(role?: Pick<Role, "title">): string {
   return `mailto:${careersEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-/**
- * The disciplines PSM actually hires for, derived from the service lines and
- * product portfolio on the rest of the site. These are interest areas, not
- * vacancies — an application here is an open application, and the page says so.
- */
 export const disciplines: { title: string; detail: string }[] = [
   {
     title: "Product and full-stack engineering",
@@ -101,14 +67,6 @@ export const disciplines: { title: string; detail: string }[] = [
   },
 ];
 
-/**
- * The honest version of "what we're looking for". Every entry is a real
- * expectation of working here, stated up front, which is both better filtering
- * and better recruiting than a list of vague virtues.
- *
- * Weighted toward how someone thinks: PSM hires for reasoning and problem
- * solving first, because the tools change and the thinking does not.
- */
 export const traits: { title: string; detail: string; accent: string }[] = [
   {
     title: "You want to finish things",
@@ -120,31 +78,31 @@ export const traits: { title: string; detail: string; accent: string }[] = [
     title: "You think before you build",
     detail:
       "We would rather hear the wrong question early than review the wrong code late. Reasoning out loud is a habit here, not a performance for the interview panel.",
-    accent: "var(--color-electric)",
+    accent: "var(--color-brand)",
   },
   {
     title: "You like problems nobody has written down",
     detail:
       "A lot of our work starts in discovery. The specification usually does not exist yet when you are asked to help write it.",
-    accent: "var(--color-cyan)",
+    accent: "var(--color-brand)",
   },
   {
     title: "You would rather be useful than correct",
     detail:
       "Client work means talking to people, being wrong in front of them, and changing your mind without defensiveness.",
-    accent: "var(--color-teal)",
+    accent: "var(--color-brand)",
   },
   {
     title: "You can work without supervision",
     detail:
       "We are not looking for someone to be managed. We are looking for someone who does not need to be.",
-    accent: "var(--color-accp)",
+    accent: "var(--color-brand)",
   },
   {
     title: "Distributed works, but hours have to overlap",
     detail:
       "We serve clients across India and worldwide and are used to working that way. Expect some overlap with IST — not 24/7.",
-    accent: "var(--color-accg)",
+    accent: "var(--color-brand)",
   },
 ];
 
@@ -167,7 +125,6 @@ export const benefits: { title: string; detail: string }[] = [
   },
 ];
 
-/** Six steps — matches the fixed six-column `.tl` timeline used elsewhere. */
 export const process: { n: string; title: string; detail: string }[] = [
   { n: "01", title: "Send an email", detail: "Tell us what you want to build. Links beat cover letters." },
   { n: "02", title: "A real conversation", detail: "Half an hour with a founder. Bring questions." },

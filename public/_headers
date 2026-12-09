@@ -1,0 +1,14 @@
+# GitHub Pages serves static files only, so Next.js `headers()` in
+# next.config.mjs is inert under `output: "export"`. These headers are the
+# static equivalent, sent by GitHub Pages for every response.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/llms.txt
+  X-Robots-Tag: all
+
+/llms-full.txt
+  X-Robots-Tag: all

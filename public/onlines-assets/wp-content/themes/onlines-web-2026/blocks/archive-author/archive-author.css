@@ -1,0 +1,28 @@
+/*    Archivo de autor (contenedor)    */
+
+/*
+ * Este bloque no dibuja contenido propio: solo apila las tres secciones del
+ * archivo de autor. Los estilos de cada una viven en su propio bloque y no se
+ * pisan desde aca; lo unico que resuelve este archivo es el ancho del
+ * contenedor.
+ */
+
+.archive-author,
+.archive-author::before,
+.archive-author::after {
+    box-sizing: border-box;
+}
+
+.archive-author {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    margin-top: 0 !important;
+}
+
+/* Las secciones anidadas no son hijas directas del main, asi que el layout
+   constrained no las alcanza. Esto replica lo que _main.scss hace para
+   .main-blog, sin depender de una clase en la plantilla. */
+.archive-author > * {
+    max-width: none !important;
+}

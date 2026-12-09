@@ -1,0 +1,72 @@
+/*    Single de servicio (contenedor)    */
+
+/*
+ * Este bloque no dibuja contenido propio: sólo apila las tres secciones del
+ * single. Los estilos de cada una viven en su propio bloque y no se pisan desde
+ * acá; lo único que resuelve este archivo es el ancho del contenedor y el
+ * ritmo vertical del cuerpo del servicio.
+ */
+
+.single-servicio,
+.single-servicio::before,
+.single-servicio::after {
+    box-sizing: border-box;
+}
+
+.single-servicio *,
+.single-servicio *::before,
+.single-servicio *::after {
+    box-sizing: border-box;
+}
+
+.single-servicio {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    margin-top: 0 !important;
+}
+
+/* Las secciones anidadas no son hijas directas del main, así que el layout
+   constrained no las alcanza. Mismo criterio que .archive-servicio. */
+.single-servicio > * {
+    max-width: none !important;
+}
+
+/* La lista de servicios es el único hijo directo que no es una sección de ancho
+   completo: lleva su propio ancho, así que se le devuelve el max-width que le
+   saca la regla de arriba. En el archivo no hace falta porque ahí cuelga de
+   .archive-servicio-query y no del contenedor. */
+.single-servicio > .lista-cards-servicio {
+    max-width: var(--wp--style--global--wide-size) !important;
+}
+
+/* Cuerpo del servicio.
+   El ancho no se toca acá: lo resuelve el layout `constrained` que el render
+   PHP le pasa al core/post-content, con sus propios 688px de contenido y 930px
+   de alignwide. Acá sólo van el ritmo vertical y el respiro lateral de mobile. */
+.single-servicio > .single__entry {
+    padding-top: 150px;
+    padding-bottom: 150px;
+}
+
+/* Las reglas de .main-single .single__entry de _main.scss están scopeadas a esa
+   clase del main y no alcanzan a .main-single-servicio, así que lo que hace
+   falta de media se replica acá. */
+.single-servicio .single__entry .wp-block-image img {
+    width: 100%;
+}
+
+.single-servicio .single__entry .wp-block-image img,
+.single-servicio .single__entry .wp-block-embed-youtube iframe,
+.single-servicio .single__entry .wp-block-video video {
+    background-color: #222;
+}
+
+@media (max-width: 1023px) {
+    .single-servicio > .single__entry {
+        padding-top: 100px;
+        padding-bottom: 50px;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}

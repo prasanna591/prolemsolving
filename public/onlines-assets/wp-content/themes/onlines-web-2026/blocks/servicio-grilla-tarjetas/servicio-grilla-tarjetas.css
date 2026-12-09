@@ -1,0 +1,337 @@
+/*    Servicio - Grilla de tarjetas    */
+
+.servicio-grilla-tarjetas,
+.servicio-grilla-tarjetas::before,
+.servicio-grilla-tarjetas::after,
+.servicio-grilla-tarjetas *,
+.servicio-grilla-tarjetas *::before,
+.servicio-grilla-tarjetas *::after,
+.servicio-grilla-tarjetas-editor,
+.servicio-grilla-tarjetas-editor::before,
+.servicio-grilla-tarjetas-editor::after,
+.servicio-grilla-tarjetas-editor *,
+.servicio-grilla-tarjetas-editor *::before,
+.servicio-grilla-tarjetas-editor *::after {
+    box-sizing: border-box;
+}
+
+.servicio-grilla-tarjetas {
+    position: relative;
+    width: 100%;
+    margin-top: 0 !important;
+}
+
+/* El bloque se inserta en el cuerpo del servicio, donde el layout constrained
+   resuelve el ancho: alineado como «Ancho» quedan los 930px con los que está
+   dibujada la grilla en Figma. Las columnas van en fr y no en px para que la
+   proporción se mantenga si el bloque termina en un contenedor más angosto. */
+.servicio-grilla-tarjetas__grilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* ====================================================================
+   Tarjeta
+   ==================================================================== */
+
+.servicio-grilla-tarjetas__tarjeta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 520px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--wp--preset--color--custom-azul);
+}
+
+.servicio-grilla-tarjetas__shader {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+}
+
+.servicio-grilla-tarjetas__shader,
+.servicio-grilla-tarjetas__shader .shader-halftone__stage,
+.servicio-grilla-tarjetas__shader .shader-halftone__canvas,
+.servicio-grilla-tarjetas__shader .shader-halftone__fallback-image {
+    width: 100%;
+    height: 100%;
+}
+
+/* aspect-ratio: auto anula el --halftone-ratio que el bloque del shader calcula
+   con su width y height, para que el canvas ocupe la tarjeta entera */
+.servicio-grilla-tarjetas__shader .shader-halftone__stage {
+    aspect-ratio: auto;
+    border-radius: inherit;
+    background: transparent;
+    overflow: hidden;
+}
+
+/* El shader es decoración: sus mensajes de estado no van sobre la tarjeta */
+.servicio-grilla-tarjetas__shader .shader-halftone__stage.is-loading::after,
+.servicio-grilla-tarjetas__shader .shader-halftone__stage.is-error::after {
+    display: none;
+    content: none;
+}
+
+.servicio-grilla-tarjetas__textos {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    padding: 48px 50px 56px;
+}
+
+/* ====================================================================
+   Textos
+   ==================================================================== */
+
+.servicio-grilla-tarjetas__numero {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 700;
+    font-size: 96px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #fff;
+}
+
+.servicio-grilla-tarjetas__titulo {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 20px 0 0;
+    padding: 0;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+.servicio-grilla-tarjetas__bajada {
+    margin: 41px 0 0;
+    padding: 0;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #fff;
+    opacity: 0.8;
+}
+
+/* Los enlaces heredan el azul global del tema y sobre el azul oscuro de la
+   tarjeta quedan ilegibles: se pintan con el color del texto y se distinguen
+   con el subrayado */
+.servicio-grilla-tarjetas__textos a,
+.servicio-grilla-tarjetas-editor__textos a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: filter 0.2s ease;
+}
+
+.servicio-grilla-tarjetas__textos a:hover,
+.servicio-grilla-tarjetas__textos a:focus-visible {
+    filter: brightness(1.35);
+    text-decoration-thickness: 2px;
+}
+
+/* Una tarjeta puede no tener número: el primer texto que haya arranca pegado
+   al borde superior */
+.servicio-grilla-tarjetas__textos > *:first-child {
+    margin-top: 0;
+}
+
+/* ====================================================================
+   Renglones y líneas punteadas
+   Los arma servicio-grilla-tarjetas-view.js midiendo el wrap real.
+   ==================================================================== */
+
+.servicio-grilla-tarjetas__linea,
+.servicio-grilla-tarjetas__linea-texto {
+    display: block;
+}
+
+/* Los márgenes van en em y se cancelan entre sí: la línea se apoya a 0.14em
+   del pie del renglón sin ocupar alto propio, así el ritmo entre renglones
+   queda en line-height + 1px, que es como está dibujado en Figma. */
+.servicio-grilla-tarjetas__linea-puntos {
+    --sq: 1px;
+    --gap: 1px;
+
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: var(--sq);
+    margin-top: -0.14em;
+    margin-bottom: 0.14em;
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.5) 0px,
+        rgba(255, 255, 255, 0.5) var(--sq),
+        transparent var(--sq),
+        transparent calc(var(--sq) + var(--gap))
+    );
+}
+
+/* Nodo de medición del view.js: invisible pero con el mismo ancho que el título */
+.servicio-grilla-tarjetas__measure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: normal;
+}
+
+.servicio-grilla-tarjetas__palabra {
+    display: inline;
+}
+
+/* ====================================================================
+   Modo oscuro
+   La tarjeta sigue azul con texto blanco: sólo cambia el blend del shader.
+   ==================================================================== */
+
+body.is-dark .servicio-grilla-tarjetas__shader {
+    mix-blend-mode: screen;
+}
+
+.single__entry .servicio-grilla-tarjetas {
+    margin-block: 100px !important;
+}
+
+/* ====================================================================
+   Editor
+   El halftone vive en el viewScript y no corre en el editor, así que acá el
+   fondo se aproxima con la misma imagen plana. La ruta es relativa a este
+   archivo, así que resuelve sola contra la carpeta de home-servicios sin
+   tener que inyectar la URL del tema desde JS.
+   ==================================================================== */
+
+.servicio-grilla-tarjetas-editor__grilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.servicio-grilla-tarjetas-editor__tarjeta {
+    position: relative;
+    min-height: 520px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--wp--preset--color--custom-azul);
+    background-position: center;
+    background-size: cover;
+    background-blend-mode: multiply;
+}
+
+.servicio-grilla-tarjetas-editor__tarjeta--uno {
+    background-image: url(../home-servicios/home-servicios-images/fondo-1.webp);
+}
+
+.servicio-grilla-tarjetas-editor__tarjeta--dos {
+    background-image: url(../home-servicios/home-servicios-images/fondo-2.webp);
+}
+
+.servicio-grilla-tarjetas-editor__textos {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 48px 50px 56px;
+}
+
+.servicio-grilla-tarjetas-editor__numero {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 700;
+    font-size: 96px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #fff;
+}
+
+.servicio-grilla-tarjetas-editor__titulo {
+    display: block;
+    margin: 20px 0 0;
+    padding: 0;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+.servicio-grilla-tarjetas-editor__bajada {
+    margin: 41px 0 0;
+    padding: 0;
+    font-family: var(--wp--preset--font-family--inter-display);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #fff;
+    opacity: 0.8;
+}
+
+/* Los placeholders de RichText heredan el color blanco y quedan invisibles
+   sobre el azul: se bajan a un blanco tenue para que se lean */
+.servicio-grilla-tarjetas-editor__textos [data-rich-text-placeholder]::after {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ====================================================================
+   Mobile / tablet
+   ==================================================================== */
+
+@media (max-width: 1023px) {
+    .servicio-grilla-tarjetas__grilla,
+    .servicio-grilla-tarjetas-editor__grilla {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .servicio-grilla-tarjetas__tarjeta,
+    .servicio-grilla-tarjetas-editor__tarjeta {
+        min-height: 380px;
+    }
+
+    .servicio-grilla-tarjetas__textos,
+    .servicio-grilla-tarjetas-editor__textos {
+        padding: 36px 28px 40px;
+    }
+
+    .servicio-grilla-tarjetas__numero,
+    .servicio-grilla-tarjetas-editor__numero {
+        font-size: 64px;
+    }
+
+    .servicio-grilla-tarjetas__titulo,
+    .servicio-grilla-tarjetas-editor__titulo {
+        font-size: 28px;
+    }
+
+    .servicio-grilla-tarjetas__bajada,
+    .servicio-grilla-tarjetas-editor__bajada {
+        margin-top: 30px;
+        font-size: 15px;
+    }
+
+    .single__entry .servicio-grilla-tarjetas {
+        margin-block: 50px !important;
+    }
+}

@@ -1,0 +1,69 @@
+/*    Título con línea bajo cada renglón — Componente compartido    */
+
+/* Lo consume seccion-pantalla.
+
+   El bloque anfitrión aporta la tipografía del título (font-family, size,
+   weight, line-height, color) y tiene que declarar en su selector de título
+   `position: relative`, `display: block` y `width: 100%`: el nodo de medición
+   va en absolute contra él. Este componente solo aporta la estructura de los
+   renglones y el dibujo de la línea, por eso acá NO se declara nada
+   tipográfico: pisaría las reglas del bloque según el orden de carga del CSS.
+
+   El color y el paso de la línea se tematizan con custom properties desde el
+   anfitrión, igual que hace patron-puntos. */
+
+.titulo-renglones__linea,
+.titulo-renglones__linea *,
+.titulo-renglones__linea *::before,
+.titulo-renglones__linea *::after {
+    box-sizing: border-box;
+}
+
+.titulo-renglones__linea {
+    display: block;
+}
+
+.titulo-renglones__texto {
+    display: block;
+}
+
+/* Los márgenes van en em y se cancelan entre sí: la línea se apoya a 0.14em
+   del pie del renglón sin ocupar alto propio, así el ritmo entre renglones
+   queda en line-height + 1px sea cual sea el tamaño del título. */
+.titulo-renglones__puntos {
+    --titulo-renglones-sq: 1px;      /* largo del segmento pintado */
+    --titulo-renglones-gap: 1px;     /* largo del hueco */
+    --titulo-renglones-color: rgba(18, 18, 19, 0.1);
+    --titulo-renglones-alto: -0.14em;
+
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: var(--titulo-renglones-sq);
+    margin-top: var(--titulo-renglones-alto);
+    margin-bottom: calc(var(--titulo-renglones-alto) * -1);
+    background-image: repeating-linear-gradient(
+        90deg,
+        var(--titulo-renglones-color) 0px,
+        var(--titulo-renglones-color) var(--titulo-renglones-sq),
+        transparent var(--titulo-renglones-sq),
+        transparent calc(var(--titulo-renglones-sq) + var(--titulo-renglones-gap))
+    );
+}
+
+/* Nodo de medición del view.js: invisible pero con el mismo ancho que el título */
+.titulo-renglones__measure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: normal;
+}
+
+.titulo-renglones__palabra {
+    display: inline;
+}

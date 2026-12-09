@@ -1,9 +1,5 @@
 export type ProductStatus = "brand" | "accp" | "accg" | "neutral";
 
-import type { StaticImageData } from "next/image";
-import building from "@/app/images/building.webp";
-import eydReferance from "@/app/images/EYD_referance.webp";
-
 export interface Product {
   id: string;
   name: string;
@@ -11,19 +7,12 @@ export interface Product {
   status: string;
   statusTone: ProductStatus;
   tagline: string;
-  /** Body copy on the product page. */
   description: string;
-  /**
-   * Meta description, kept separate from `description` because the body copy
-   * runs 180–250 chars and Google truncates anything past ~160 — which silently
-   * cuts the category and location keywords. Keep these under 160 characters.
-   */
   seoDescription: string;
   tone: string;
   visual: "lecom" | "eyd" | "boowa" | "aura" | "founder";
   focus: string[];
-  /** landscape photos shown in the feature strip on the product page */
-  media?: { src: StaticImageData; alt: string }[];
+  media?: { src: string; alt: string }[];
 }
 
 export const featured: Product[] = [
@@ -37,14 +26,10 @@ export const featured: Product[] = [
     description:
       "A complete digital ecosystem for discovering, buying, building, and selling homes — immersive 3D property experiences with the full home-building journey in one connected platform.",
     seoDescription:
-      "EYD is PSM's real estate and construction ecosystem — 3D property viewing, buying, selling and building in one platform. Built by PSM, Pondicherry.",
+      "EYD is PSM Innovation's real estate and construction ecosystem — 3D property viewing, buying, selling and building in one platform. Built by PSM Innovation, Pondicherry.",
     tone: "product-visual__tone--brand",
     visual: "eyd",
     focus: ["3D Property Viewing", "Buy & Sell", "Construction", "Materials", "Professionals"],
-    media: [
-      { src: building, alt: "EYD — building the homes of tomorrow" },
-      { src: eydReferance, alt: "EYD — design reference" },
-    ],
   },
   {
     id: "lecom",
@@ -56,7 +41,7 @@ export const featured: Product[] = [
     description:
       "A communication and learning platform designed to help people communicate better, learn effectively, and continuously improve — bringing communication, learning experiences, and personal development into one connected platform.",
     seoDescription:
-      "LECOM is PSM's communication and learning platform — communication skills, learning and personal development in one place. Built by PSM, Pondicherry.",
+      "LECOM is PSM Innovation's communication and learning platform — communication skills, learning and personal development in one place. Built by PSM Innovation, Pondicherry.",
     tone: "product-visual__tone--accp",
     visual: "lecom",
     focus: ["Communication", "Learning", "Personal Development"],
@@ -71,7 +56,7 @@ export const featured: Product[] = [
     description:
       "A hyperlocal scheduled-delivery platform connecting customers, local businesses, and delivery operations through a more organized, predictable delivery experience. Boowa is built around planned local delivery — what you need, when you need it.",
     seoDescription:
-      "Boowa is PSM's hyperlocal delivery platform — scheduled delivery connecting customers with local businesses. Custom software by PSM, Pondicherry, Tamil Nadu.",
+      "Boowa is PSM Innovation's hyperlocal delivery platform — scheduled delivery connecting customers with local businesses. Custom software by PSM Innovation, Pondicherry, Tamil Nadu.",
     tone: "product-visual__tone--accg",
     visual: "boowa",
     focus: ["Hyperlocal Commerce", "Scheduled Delivery", "Local Businesses"],
@@ -89,7 +74,7 @@ export const inDevelopment: Product[] = [
     description:
       "A proactive healthcare assistant designed to help people become more aware of their health and take action before problems become bigger — continuous assistance, intelligent insights, and a more proactive approach to personal health management.",
     seoDescription:
-      "Aura is PSM's proactive health companion — health awareness, intelligent assistance and preventive care. Practical AI and app development by PSM, Pondicherry.",
+      "Aura is PSM Innovation's proactive health companion — health awareness, intelligent assistance and preventive care. Practical AI and app development by PSM Innovation, Pondicherry.",
     tone: "product-visual__tone--brand",
     visual: "aura",
     focus: ["Health Awareness", "Intelligent Assistance", "Preventive Care"],
@@ -104,7 +89,7 @@ export const inDevelopment: Product[] = [
     description:
       "A mobile platform for founders and entrepreneurs to organize their work, manage priorities, improve productivity, and protect the quality of their personal and professional time. A better-organized founder can build a better company.",
     seoDescription:
-      "Founder OS is PSM's productivity platform for founders — organisation, priorities and time management. Mobile app development by PSM, Pondicherry, Tamil Nadu.",
+      "Founder OS is PSM Innovation's productivity platform for founders — organisation, priorities and time management. Mobile app development by PSM Innovation, Pondicherry, Tamil Nadu.",
     tone: "product-visual__tone--accp",
     visual: "founder",
     focus: ["Founder Productivity", "Organization", "Time", "Business Management"],
@@ -113,21 +98,8 @@ export const inDevelopment: Product[] = [
 
 export const allProducts = [...featured, ...inDevelopment];
 
-/** Products with a dedicated page of their own. Links should resolve here, not
- *  to `/products/<id>` — the product route still builds for old inbound links,
- *  but it canonicalises to these URLs. */
-export const DEDICATED: Record<string, string> = { eyd: "/eyd" };
+export const productPath = (_p: Product) => "/portfolio/";
 
-export const productPath = (p: Product) => DEDICATED[p.id] ?? `/products/${p.id}`;
-
-/**
- * The prose that explains *where* a product is.
- *
- * `status` already drives the badge, the schema and llms.txt, but a few places
- * also narrate the stage in a full sentence — and those sentences are not
- * generated from anything, so they quietly go stale the moment a status moves.
- * Deriving the sentence from `status` keeps a status change a one-word edit.
- */
 export function stageNote(p: Product): string {
   switch (p.status) {
     case "In Production":
