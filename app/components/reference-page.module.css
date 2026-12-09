@@ -857,3 +857,33 @@
   outline: 3px solid currentColor;
   outline-offset: 3px;
 }
+
+/* === Portfolio-only light editorial card theme === */
+.sectionLight .cardLight {
+  background: var(--ed-bg-card, #ffffff);
+  border-color: var(--ed-border-card, #e2e8f0);
+  color: var(--ed-text-card, #0f172a);
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.06);
+}
+
+.sectionLight .cardLight:hover {
+  transform: translateY(-6px);
+  border-color: #4f46e5;
+  box-shadow: 0 28px 56px -12px rgba(79, 70, 229, 0.14);
+}
+
+.sectionLight .cardLight .cardMedia {
+  background: #f1f5f9;
+}
+
+.sectionLight .cardLight .cardMedia img:hover {
+  transform: scale(1.05);
+}
+
+.sectionLight .cardLight .cardEyebrow {
+  color: #4f46e5;
+}
+
+.sectionLight .cardLight .cardText {
+  color: #475569;
+}

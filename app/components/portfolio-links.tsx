@@ -19,7 +19,7 @@ const sites = [
 
 export function PortfolioLinks() {
   return (
-    <section className={`${styles.section} ${styles.sectionDark}`} id="websites" aria-labelledby="websites-title">
+    <section className={`${styles.section} ${styles.sectionLight}`} id="websites" aria-labelledby="websites-title">
       <div className={styles.sectionInner}>
         <div className={styles.sectionHead}>
           <div>
@@ -34,7 +34,7 @@ export function PortfolioLinks() {
           {sites.map((site) => (
             <a
               key={site.href}
-              className={`${styles.card} ${styles.cardDark}`}
+              className={`${styles.card} ${styles.cardLight}`}
               href={site.href}
               target="_blank"
               rel="noopener noreferrer"
